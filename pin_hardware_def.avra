@@ -22,10 +22,8 @@
 ;  adpated by Sam Bonnekamp (2026)
 ;  sam@bonnekamp.net
 
-.INCLUDE "env_validate.h"
 
-.DEFINE BOARD_INFO_NAME      "TRIGORILLA_V006"
-.DEFINE DEFAULT_MACHINE_NAME "GD32F103"
+.INCLUDE "iodef.avra"
 
 .DEFINE BOARD_NO_NATIVE_USB
 

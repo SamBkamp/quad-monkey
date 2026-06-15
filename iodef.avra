@@ -26,7 +26,7 @@
 ;  INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
 ;  CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
 ;  ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE
-;  POSSIBILITY OF SUCH DAMAGE. */
+;  POSSIBILITY OF SUCH DAMAGE.
 
 
 ;
@@ -41,8 +41,6 @@
 
 
 ; Registers and associated bit numbers
-
-.DEFINE _SFR_MEM8(mem8) (mem8)
 
 .DEFINE PINA    0X00
 .DEFINE PINA7   7
@@ -287,9 +285,9 @@
 .DEFINE TOV5    0
 
 .DEFINE PCIFR   0x1B
-#if defined(__ATmegaxx0__
-# define PCIF2  2
-#endif /* __ATmegaxx0__ */
+.if defined(__ATmegaxx0__)
+.define PCIF2  2
+.endif ; __ATmegaxx0__
 .DEFINE PCIF1   1
 .DEFINE PCIF0   0
 
@@ -325,19 +323,19 @@
 
 .DEFINE EEDR    0X20
 
-/* Combine EEARL and EEARH */
-.DEFINE EEAR    _SFR_IO16(0x21
+; Combine EEARL and EEARH
+.DEFINE EEAR    0x21
 
 .DEFINE EEARL   0x21
 .DEFINE EEARH   0X22
 
-/* 6-char sequence denoting where to find the EEPROM registers in memory space.
-   Adresses denoted in hex syntax with uppercase letters. Used by the EEPROM
-   subroutines.
-   First two letters:  EECR address.
-   Second two letters: EEDR address.
-   Last two letters:   EEAR address.  */
-.DEFINE __EEPROM_REG_LOCATIONS__ 1F2021
+; 6-char sequence denoting where to find the EEPROM registers in memory space.
+;   Adresses denoted in hex syntax with uppercase letters. Used by the EEPROM
+;   subroutines.
+;   First two letters:  EECR address.
+;   Second two letters: EEDR address.
+;   Last two letters:   EEAR address.
+;.DEFINE __EEPROM_REG_LOCATIONS__ 1F2021
 
 .DEFINE GTCCR   0x23
 .DEFINE TSM     7
@@ -366,7 +364,7 @@
 
 .DEFINE OCR0B   0X28
 
-/* Reserved [0x29] */
+; Reserved [0x29]
 
 .DEFINE GPIOR1  0x2A
 
@@ -389,7 +387,7 @@
 
 .DEFINE SPDR    0X2E
 
-/* Reserved [0x2F] */
+; Reserved [0x2F]
 
 .DEFINE ACSR    0x30
 .DEFINE ACD     7
@@ -413,7 +411,7 @@
 .DEFINE OCDR1   1
 .DEFINE OCDR0   0
 
-/* Reserved [0x32] */
+;  Reserved [0x32]
 
 .DEFINE SMCR    0x33
 .DEFINE SM2     3
@@ -434,7 +432,7 @@
 .DEFINE IVSEL   1
 .DEFINE IVCE    0
 
-/* Reserved [0x36] */
+; Reserved [0x36]
 
 .DEFINE SPMCSR  0x37
 .DEFINE SPMIE   7
@@ -446,7 +444,7 @@
 .DEFINE PGERS   1
 .DEFINE SPMEN   0
 
-/* Reserved [0x38..0x3A] */
+; Reserved [0x38..0x3A]
 
 .DEFINE RAMPZ   0X3B
 .DEFINE RAMPZ0  0
@@ -454,10 +452,10 @@
 .DEFINE EIND    0X3C
 .DEFINE EIND0   0
 
-/* SP [0x3D..0x3E] */
-/* SREG [0x3F] */
+; SP [0x3D..0x3E]
+; SREG [0x3F]
 
-.DEFINE WDTCSR  _SFR_MEM8(0x60)
+.DEFINE WDTCSR  0x60
 .DEFINE WDIF    7
 .DEFINE WDIE    6
 .DEFINE WDP3    5
@@ -467,16 +465,16 @@
 .DEFINE WDP1    1
 .DEFINE WDP0    0
 
-.DEFINE CLKPR   _SFR_MEM8(0x61)
+.DEFINE CLKPR   0x61
 .DEFINE CLKPCE  7
 .DEFINE CLKPS3  3
 .DEFINE CLKPS2  2
 .DEFINE CLKPS1  1
 .DEFINE CLKPS0  0
 
-/* Reserved [0x62..0x63] */
+; Reserved [0x62..0x63];
 
-.DEFINE PRR0    _SFR_MEM8(0x64)
+.DEFINE PRR0    0x64
 .DEFINE PRTWI       7
 .DEFINE PRTIM2      6
 .DEFINE PRTIM0      5
@@ -494,7 +492,7 @@
 .DEFINE __AVR_HAVE_PRR0_PRTIM2
 .DEFINE __AVR_HAVE_PRR0_PRTWI
 
-.DEFINE PRR1    _SFR_MEM8(0x65)
+.DEFINE PRR1    0x65
 .DEFINE PRTIM5      5
 .DEFINE PRTIM4      4
 .DEFINE PRTIM3      3
@@ -510,18 +508,18 @@
 .DEFINE __AVR_HAVE_PRR1_PRTIM4
 .DEFINE __AVR_HAVE_PRR1_PRTIM5
 
-.DEFINE OSCCAL  _SFR_MEM8(0x66)
+.DEFINE OSCCAL  0x66
 
-/* Reserved [0x67] */
+; Reserved [0x67]
 
-.DEFINE PCICR   _SFR_MEM8(0x68)
-#if defined(__ATmegaxx0__)
-# define PCIE2  2
-#endif /* __ATmegaxx0__ */
+.DEFINE PCICR   0x68
+.if defined(__ATmegaxx0__)
+.define PCIE2  2
+.endif ; __ATmegaxx0__
 .DEFINE PCIE1   1
 .DEFINE PCIE0   0
 
-.DEFINE EICRA   _SFR_MEM8(0x69)
+.DEFINE EICRA   0x69
 .DEFINE ISC31   7
 .DEFINE ISC30   6
 .DEFINE ISC21   5
@@ -531,7 +529,7 @@
 .DEFINE ISC01   1
 .DEFINE ISC00   0
 
-.DEFINE EICRB   _SFR_MEM8(0x6A)
+.DEFINE EICRB   0x6A
 .DEFINE ISC71   7
 .DEFINE ISC70   6
 .DEFINE ISC61   5
@@ -541,7 +539,7 @@
 .DEFINE ISC41   1
 .DEFINE ISC40   0
 
-.DEFINE PCMSK0  _SFR_MEM8(0x6B)
+.DEFINE PCMSK0  0x6B
 .DEFINE PCINT7  7
 .DEFINE PCINT6  6
 .DEFINE PCINT5  5
@@ -551,7 +549,7 @@
 .DEFINE PCINT1  1
 .DEFINE PCINT0  0
 
-.DEFINE PCMSK1  _SFR_MEM8(0x6C)
+.DEFINE PCMSK1  0x6C
 .DEFINE PCINT15 7
 .DEFINE PCINT14 6
 .DEFINE PCINT13 5
@@ -561,57 +559,57 @@
 .DEFINE PCINT9  1
 .DEFINE PCINT8  0
 
-#if defined(__ATmegaxx0__)
-# define PCMSK2 _SFR_MEM8(0x6D)
-# define PCINT23 7
-# define PCINT22 6
-# define PCINT21 5
-# define PCINT20 4
-# define PCINT19 3
-# define PCINT18 2
-# define PCINT17 1
-# define PCINT16 0
-#endif /* __ATmegaxx0__ */
+.if defined(__ATmegaxx0__)
+.define PCMSK2 0x6D
+.define PCINT23 7
+.define PCINT22 6
+.define PCINT21 5
+.define PCINT20 4
+.define PCINT19 3
+.define PCINT18 2
+.define PCINT17 1
+.define PCINT16 0
+.endif ; __ATmegaxx0__
 
-.DEFINE TIMSK0  _SFR_MEM8(0x6E)
+.DEFINE TIMSK0  0x6E
 .DEFINE OCIE0B  2
 .DEFINE OCIE0A  1
 .DEFINE TOIE0   0
 
-.DEFINE TIMSK1  _SFR_MEM8(0x6F)
+.DEFINE TIMSK1  0x6F
 .DEFINE ICIE1   5
 .DEFINE OCIE1C  3
 .DEFINE OCIE1B  2
 .DEFINE OCIE1A  1
 .DEFINE TOIE1   0
 
-.DEFINE TIMSK2  _SFR_MEM8(0x70)
+.DEFINE TIMSK2  0x70
 .DEFINE OCIE2B  2
 .DEFINE OCIE2A  1
 .DEFINE TOIE2   0
 
-.DEFINE TIMSK3  _SFR_MEM8(0x71)
+.DEFINE TIMSK3  0x71
 .DEFINE ICIE3   5
 .DEFINE OCIE3C  3
 .DEFINE OCIE3B  2
 .DEFINE OCIE3A  1
 .DEFINE TOIE3   0
 
-.DEFINE TIMSK4  _SFR_MEM8(0x72)
+.DEFINE TIMSK4  0x72
 .DEFINE ICIE4   5
 .DEFINE OCIE4C  3
 .DEFINE OCIE4B  2
 .DEFINE OCIE4A  1
 .DEFINE TOIE4   0
 
-.DEFINE TIMSK5  _SFR_MEM8(0x73)
+.DEFINE TIMSK5  0x73
 .DEFINE ICIE5   5
 .DEFINE OCIE5C  3
 .DEFINE OCIE5B  2
 .DEFINE OCIE5A  1
 .DEFINE TOIE5   0
 
-.DEFINE XMCRA   _SFR_MEM8(0x74)
+.DEFINE XMCRA   0x74
 .DEFINE SRE     7
 .DEFINE SRL2    6
 .DEFINE SRL1    5
@@ -621,23 +619,23 @@
 .DEFINE SRW01   1
 .DEFINE SRW00   0
 
-.DEFINE XMCRB   _SFR_MEM8(0x75)
+.DEFINE XMCRB   0x75
 .DEFINE XMBK    7
 .DEFINE XMM2    2
 .DEFINE XMM1    1
 .DEFINE XMM0    0
 
-/* Reserved [0x76..0x77] */
+; Reserved [0x76..0x77]
 
-/* Combine ADCL and ADCH */
-#ifndef __ASSEMBLER__
-.DEFINE ADC     _SFR_MEM16(0x78)
-#endif
-.DEFINE ADCW    _SFR_MEM16(0x78)
-.DEFINE ADCL    _SFR_MEM8(0x78)
-.DEFINE ADCH    _SFR_MEM8(0x79)
+; Combine ADCL and ADCH
+.ifndef __ASSEMBLER__
+.DEFINE ADC     0x78
+.endif
+.DEFINE ADCW    0x78
+.DEFINE ADCL    0x78
+.DEFINE ADCH    0x79
 
-.DEFINE ADCSRA  _SFR_MEM8(0x7A)
+.DEFINE ADCSRA  0x7A
 .DEFINE ADEN    7
 .DEFINE ADSC    6
 .DEFINE ADATE   5
@@ -647,16 +645,16 @@
 .DEFINE ADPS1   1
 .DEFINE ADPS0   0
 
-.DEFINE ADCSRB  _SFR_MEM8(0x7B)
+.DEFINE ADCSRB  0x7B
 .DEFINE ACME    6
-#if defined(__ATmegaxx0__)
-# define MUX5    3
-#endif /* __ATmegaxx0__ */
+.if defined(__ATmegaxx0__)
+.define MUX5    3
+.endif ; __ATmegaxx0__
 .DEFINE ADTS2   2
 .DEFINE ADTS1   1
 .DEFINE ADTS0   0
 
-.DEFINE ADMUX   _SFR_MEM8(0x7C)
+.DEFINE ADMUX   0x7C
 .DEFINE REFS1   7
 .DEFINE REFS0   6
 .DEFINE ADLAR   5
@@ -666,7 +664,7 @@
 .DEFINE MUX1    1
 .DEFINE MUX0    0
 
-.DEFINE DIDR2   _SFR_MEM8(0x7D)
+.DEFINE DIDR2   0x7D
 .DEFINE ADC15D  7
 .DEFINE ADC14D  6
 .DEFINE ADC13D  5
@@ -676,7 +674,7 @@
 .DEFINE ADC9D   1
 .DEFINE ADC8D   0
 
-.DEFINE DIDR0   _SFR_MEM8(0x7E)
+.DEFINE DIDR0   0x7E
 .DEFINE ADC7D   7
 .DEFINE ADC6D   6
 .DEFINE ADC5D   5
@@ -686,11 +684,11 @@
 .DEFINE ADC1D   1
 .DEFINE ADC0D   0
 
-.DEFINE DIDR1   _SFR_MEM8(0x7F)
+.DEFINE DIDR1   0x7F
 .DEFINE AIN1D   1
 .DEFINE AIN0D   0
 
-.DEFINE TCCR1A  _SFR_MEM8(0x80)
+.DEFINE TCCR1A  0x80
 .DEFINE COM1A1  7
 .DEFINE COM1A0  6
 .DEFINE COM1B1  5
@@ -700,7 +698,7 @@
 .DEFINE WGM11   1
 .DEFINE WGM10   0
 
-.DEFINE TCCR1B  _SFR_MEM8(0x81)
+.DEFINE TCCR1B  0x81
 .DEFINE ICNC1   7
 .DEFINE ICES1   6
 .DEFINE WGM13   4
@@ -709,46 +707,46 @@
 .DEFINE CS11    1
 .DEFINE CS10    0
 
-.DEFINE TCCR1C  _SFR_MEM8(0x82)
+.DEFINE TCCR1C  0x82
 .DEFINE FOC1A   7
 .DEFINE FOC1B   6
 .DEFINE FOC1C   5
 
-/* Reserved [0x83] */
+; Reserved [0x83]
 
-/* Combine TCNT1L and TCNT1H */
-.DEFINE TCNT1   _SFR_MEM16(0x84)
+; Combine TCNT1L and TCNT1H
+.DEFINE TCNT1   0x84
 
-.DEFINE TCNT1L  _SFR_MEM8(0x84)
-.DEFINE TCNT1H  _SFR_MEM8(0x85)
+.DEFINE TCNT1L  0x84
+.DEFINE TCNT1H  0x85
 
-/* Combine ICR1L and ICR1H */
-.DEFINE ICR1    _SFR_MEM16(0x86)
+; Combine ICR1L and ICR1H
+.DEFINE ICR1    0x86
 
-.DEFINE ICR1L   _SFR_MEM8(0x86)
-.DEFINE ICR1H   _SFR_MEM8(0x87)
+.DEFINE ICR1L   0x86
+.DEFINE ICR1H   0x87
 
-/* Combine OCR1AL and OCR1AH */
-.DEFINE OCR1A   _SFR_MEM16(0x88)
+; Combine OCR1AL and OCR1AH
+.DEFINE OCR1A   0x88
 
-.DEFINE OCR1AL  _SFR_MEM8(0x88)
-.DEFINE OCR1AH  _SFR_MEM8(0x89)
+.DEFINE OCR1AL  0x88
+.DEFINE OCR1AH  0x89
 
-/* Combine OCR1BL and OCR1BH */
-.DEFINE OCR1B   _SFR_MEM16(0x8A)
+; Combine OCR1BL and OCR1BH
+.DEFINE OCR1B   0x8A
 
-.DEFINE OCR1BL  _SFR_MEM8(0x8A)
-.DEFINE OCR1BH  _SFR_MEM8(0x8B)
+.DEFINE OCR1BL  0x8A
+.DEFINE OCR1BH  0x8B
 
-/* Combine OCR1CL and OCR1CH */
-.DEFINE OCR1C   _SFR_MEM16(0x8C)
+; Combine OCR1CL and OCR1CH
+.DEFINE OCR1C   0x8C
 
-.DEFINE OCR1CL  _SFR_MEM8(0x8C)
-.DEFINE OCR1CH  _SFR_MEM8(0x8D)
+.DEFINE OCR1CL  0x8C
+.DEFINE OCR1CH  0x8D
 
-/* Reserved [0x8E..0x8F] */
+; Reserved [0x8E..0x8F]
 
-.DEFINE TCCR3A  _SFR_MEM8(0x90)
+.DEFINE TCCR3A  0x90
 .DEFINE COM3A1  7
 .DEFINE COM3A0  6
 .DEFINE COM3B1  5
@@ -758,7 +756,7 @@
 .DEFINE WGM31   1
 .DEFINE WGM30   0
 
-.DEFINE TCCR3B  _SFR_MEM8(0x91)
+.DEFINE TCCR3B  0x91
 .DEFINE ICNC3   7
 .DEFINE ICES3   6
 .DEFINE WGM33   4
@@ -767,46 +765,46 @@
 .DEFINE CS31    1
 .DEFINE CS30    0
 
-.DEFINE TCCR3C  _SFR_MEM8(0x92)
+.DEFINE TCCR3C  0x92
 .DEFINE FOC3A   7
 .DEFINE FOC3B   6
 .DEFINE FOC3C   5
 
-/* Reserved [0x93] */
+; Reserved [0x93]
 
-/* Combine TCNT3L and TCNT3H */
-.DEFINE TCNT3   _SFR_MEM16(0x94)
+; Combine TCNT3L and TCNT3H
+.DEFINE TCNT3   0x94
 
-.DEFINE TCNT3L  _SFR_MEM8(0x94)
-.DEFINE TCNT3H  _SFR_MEM8(0x95)
+.DEFINE TCNT3L  0x94
+.DEFINE TCNT3H  0x95
 
-/* Combine ICR3L and ICR3H */
-.DEFINE ICR3    _SFR_MEM16(0x96)
+; Combine ICR3L and ICR3H
+.DEFINE ICR3    0x96
 
-.DEFINE ICR3L   _SFR_MEM8(0x96)
-.DEFINE ICR3H   _SFR_MEM8(0x97)
+.DEFINE ICR3L   0x96
+.DEFINE ICR3H   0x97
 
-/* Combine OCR3AL and OCR3AH */
-.DEFINE OCR3A   _SFR_MEM16(0x98)
+; Combine OCR3AL and OCR3AH
+.DEFINE OCR3A   0x98
 
-.DEFINE OCR3AL  _SFR_MEM8(0x98)
-.DEFINE OCR3AH  _SFR_MEM8(0x99)
+.DEFINE OCR3AL  0x98
+.DEFINE OCR3AH  0x99
 
-/* Combine OCR3BL and OCR3BH */
-.DEFINE OCR3B   _SFR_MEM16(0x9A)
+; Combine OCR3BL and OCR3BH
+.DEFINE OCR3B   0x9A
 
-.DEFINE OCR3BL  _SFR_MEM8(0x9A)
-.DEFINE OCR3BH  _SFR_MEM8(0x9B)
+.DEFINE OCR3BL  0x9A
+.DEFINE OCR3BH  0x9B
 
-/* Combine OCR3CL and OCR3CH */
-.DEFINE OCR3C   _SFR_MEM16(0x9C)
+; Combine OCR3CL and OCR3CH
+.DEFINE OCR3C   0x9C
 
-.DEFINE OCR3CL  _SFR_MEM8(0x9C)
-.DEFINE OCR3CH  _SFR_MEM8(0x9D)
+.DEFINE OCR3CL  0x9C
+.DEFINE OCR3CH  0x9D
 
-/* Reserved [0x9E..0x9F] */
+; Reserved [0x9E..0x9F]
 
-.DEFINE TCCR4A  _SFR_MEM8(0xA0)
+.DEFINE TCCR4A  0xA0
 .DEFINE COM4A1  7
 .DEFINE COM4A0  6
 .DEFINE COM4B1  5
@@ -816,7 +814,7 @@
 .DEFINE WGM41   1
 .DEFINE WGM40   0
 
-.DEFINE TCCR4B  _SFR_MEM8(0xA1)
+.DEFINE TCCR4B  0xA1
 .DEFINE ICNC4   7
 .DEFINE ICES4   6
 .DEFINE WGM43   4
@@ -825,46 +823,46 @@
 .DEFINE CS41    1
 .DEFINE CS40    0
 
-.DEFINE TCCR4C  _SFR_MEM8(0xA2)
+.DEFINE TCCR4C  0xA2
 .DEFINE FOC4A   7
 .DEFINE FOC4B   6
 .DEFINE FOC4C   5
 
-/* Reserved [0xA3] */
+; Reserved [0xA3]
 
-/* Combine TCNT4L and TCNT4H */
-.DEFINE TCNT4   _SFR_MEM16(0xA4)
+; Combine TCNT4L and TCNT4H
+.DEFINE TCNT4   0xA4
 
-.DEFINE TCNT4L  _SFR_MEM8(0xA4)
-.DEFINE TCNT4H  _SFR_MEM8(0xA5)
+.DEFINE TCNT4L  0xA4
+.DEFINE TCNT4H  0xA5
 
-/* Combine ICR4L and ICR4H */
-.DEFINE ICR4    _SFR_MEM16(0xA6)
+; Combine ICR4L and ICR4H
+.DEFINE ICR4    0xA6
 
-.DEFINE ICR4L   _SFR_MEM8(0xA6)
-.DEFINE ICR4H   _SFR_MEM8(0xA7)
+.DEFINE ICR4L   0xA6
+.DEFINE ICR4H   0xA7
 
-/* Combine OCR4AL and OCR4AH */
-.DEFINE OCR4A   _SFR_MEM16(0xA8)
+; Combine OCR4AL and OCR4AH
+.DEFINE OCR4A   0xA8
 
-.DEFINE OCR4AL  _SFR_MEM8(0xA8)
-.DEFINE OCR4AH  _SFR_MEM8(0xA9)
+.DEFINE OCR4AL  0xA8
+.DEFINE OCR4AH  0xA9
 
-/* Combine OCR4BL and OCR4BH */
-.DEFINE OCR4B   _SFR_MEM16(0xAA)
+; Combine OCR4BL and OCR4BH
+.DEFINE OCR4B   0xAA
 
-.DEFINE OCR4BL  _SFR_MEM8(0xAA)
-.DEFINE OCR4BH  _SFR_MEM8(0xAB)
+.DEFINE OCR4BL  0xAA
+.DEFINE OCR4BH  0xAB
 
-/* Combine OCR4CL and OCR4CH */
-.DEFINE OCR4C   _SFR_MEM16(0xAC)
+; Combine OCR4CL and OCR4CH
+.DEFINE OCR4C   0xAC
 
-.DEFINE OCR4CL  _SFR_MEM8(0xAC)
-.DEFINE OCR4CH  _SFR_MEM8(0xAD)
+.DEFINE OCR4CL  0xAC
+.DEFINE OCR4CH  0xAD
 
-/* Reserved [0xAE..0xAF] */
+; Reserved [0xAE..0xAF]
 
-.DEFINE TCCR2A  _SFR_MEM8(0xB0)
+.DEFINE TCCR2A  0xB0
 .DEFINE COM2A1  7
 .DEFINE COM2A0  6
 .DEFINE COM2B1  5
@@ -872,7 +870,7 @@
 .DEFINE WGM21   1
 .DEFINE WGM20   0
 
-.DEFINE TCCR2B  _SFR_MEM8(0xB1)
+.DEFINE TCCR2B  0xB1
 .DEFINE FOC2A   7
 .DEFINE FOC2B   6
 .DEFINE WGM22   3
@@ -880,15 +878,15 @@
 .DEFINE CS21    1
 .DEFINE CS20    0
 
-.DEFINE TCNT2   _SFR_MEM8(0xB2)
+.DEFINE TCNT2   0xB2
 
-.DEFINE OCR2A   _SFR_MEM8(0xB3)
+.DEFINE OCR2A   0xB3
 
-.DEFINE OCR2B   _SFR_MEM8(0xB4)
+.DEFINE OCR2B   0xB4
 
-/* Reserved [0xB5] */
+; Reserved [0xB5]
 
-.DEFINE ASSR    _SFR_MEM8(0xB6)
+.DEFINE ASSR    0xB6
 .DEFINE EXCLK   6
 .DEFINE AS2     5
 .DEFINE TCN2UB  4
@@ -897,11 +895,11 @@
 .DEFINE TCR2AUB 1
 .DEFINE TCR2BUB 0
 
-/* Reserved [0xB7] */
+; Reserved [0xB7]
 
-.DEFINE TWBR    _SFR_MEM8(0xB8)
+.DEFINE TWBR    0xB8
 
-.DEFINE TWSR    _SFR_MEM8(0xB9)
+.DEFINE TWSR    0xB9
 .DEFINE TWS7    7
 .DEFINE TWS6    6
 .DEFINE TWS5    5
@@ -910,7 +908,7 @@
 .DEFINE TWPS1   1
 .DEFINE TWPS0   0
 
-.DEFINE TWAR    _SFR_MEM8(0xBA)
+.DEFINE TWAR    0xBA
 .DEFINE TWA6    7
 .DEFINE TWA5    6
 .DEFINE TWA4    5
@@ -920,9 +918,9 @@
 .DEFINE TWA0    1
 .DEFINE TWGCE   0
 
-.DEFINE TWDR    _SFR_MEM8(0xBB)
+.DEFINE TWDR    0xBB
 
-.DEFINE TWCR    _SFR_MEM8(0xBC)
+.DEFINE TWCR    0xBC
 .DEFINE TWINT   7
 .DEFINE TWEA    6
 .DEFINE TWSTA   5
@@ -931,7 +929,7 @@
 .DEFINE TWEN    2
 .DEFINE TWIE    0
 
-.DEFINE TWAMR   _SFR_MEM8(0xBD)
+.DEFINE TWAMR   0xBD
 .DEFINE TWAM6   7
 .DEFINE TWAM5   6
 .DEFINE TWAM4   5
@@ -940,9 +938,9 @@
 .DEFINE TWAM1   2
 .DEFINE TWAM0   1
 
-/* Reserved [0xBE..0xBF] */
+; Reserved [0xBE..0xBF]
 
-.DEFINE UCSR0A  _SFR_MEM8(0xC0)
+.DEFINE UCSR0A  0xC0
 .DEFINE RXC0    7
 .DEFINE TXC0    6
 .DEFINE UDRE0   5
@@ -952,7 +950,7 @@
 .DEFINE U2X0    1
 .DEFINE MPCM0   0
 
-.DEFINE UCSR0B  _SFR_MEM8(0XC1)
+.DEFINE UCSR0B  0XC1
 .DEFINE RXCIE0  7
 .DEFINE TXCIE0  6
 .DEFINE UDRIE0  5
@@ -962,7 +960,7 @@
 .DEFINE RXB80   1
 .DEFINE TXB80   0
 
-.DEFINE UCSR0C  _SFR_MEM8(0xC2)
+.DEFINE UCSR0C  0xC2
 .DEFINE UMSEL01 7
 .DEFINE UMSEL00 6
 .DEFINE UPM01   5
@@ -972,19 +970,19 @@
 .DEFINE UCSZ00  1
 .DEFINE UCPOL0  0
 
-/* Reserved [0xC3] */
+; Reserved [0xC3]
 
-/* Combine UBRR0L and UBRR0H */
-.DEFINE UBRR0   _SFR_MEM16(0xC4)
+; Combine UBRR0L and UBRR0H
+.DEFINE UBRR0   0xC4
 
-.DEFINE UBRR0L  _SFR_MEM8(0xC4)
-.DEFINE UBRR0H  _SFR_MEM8(0xC5)
+.DEFINE UBRR0L  0xC4
+.DEFINE UBRR0H  0xC5
 
-.DEFINE UDR0    _SFR_MEM8(0XC6)
+.DEFINE UDR0    0XC6
 
-/* Reserved [0xC7] */
+; Reserved [0xC7]
 
-.DEFINE UCSR1A  _SFR_MEM8(0xC8)
+.DEFINE UCSR1A  0xC8
 .DEFINE RXC1    7
 .DEFINE TXC1    6
 .DEFINE UDRE1   5
@@ -994,7 +992,7 @@
 .DEFINE U2X1    1
 .DEFINE MPCM1   0
 
-.DEFINE UCSR1B  _SFR_MEM8(0XC9)
+.DEFINE UCSR1B  0XC9
 .DEFINE RXCIE1  7
 .DEFINE TXCIE1  6
 .DEFINE UDRIE1  5
@@ -1004,7 +1002,7 @@
 .DEFINE RXB81   1
 .DEFINE TXB81   0
 
-.DEFINE UCSR1C  _SFR_MEM8(0xCA)
+.DEFINE UCSR1C  0xCA
 .DEFINE UMSEL11 7
 .DEFINE UMSEL10 6
 .DEFINE UPM11   5
@@ -1014,191 +1012,191 @@
 .DEFINE UCSZ10  1
 .DEFINE UCPOL1  0
 
-/* Reserved [0xCB] */
+; Reserved [0xCB]
 
-/* Combine UBRR1L and UBRR1H */
-.DEFINE UBRR1   _SFR_MEM16(0xCC)
+; Combine UBRR1L and UBRR1H
+.DEFINE UBRR1   0xCC
 
-.DEFINE UBRR1L  _SFR_MEM8(0xCC)
-.DEFINE UBRR1H  _SFR_MEM8(0xCD)
+.DEFINE UBRR1L  0xCC
+.DEFINE UBRR1H  0xCD
 
-.DEFINE UDR1    _SFR_MEM8(0XCE)
+.DEFINE UDR1    0XCE
 
-/* Reserved [0xCF] */
+; Reserved [0xCF]
 
-#if defined(__ATmegaxx0__)
+.if defined(__ATmegaxx0__)
 
-# define UCSR2A _SFR_MEM8(0xD0)
-# define RXC2   7
-# define TXC2   6
-# define UDRE2  5
-# define FE2    4
-# define DOR2   3
-# define UPE2   2
-# define U2X2   1
-# define MPCM2  0
+.define UCSR2A 0xD0
+.define RXC2   7
+.define TXC2   6
+.define UDRE2  5
+.define FE2    4
+.define DOR2   3
+.define UPE2   2
+.define U2X2   1
+.define MPCM2  0
 
-# define UCSR2B _SFR_MEM8(0XD1)
-# define RXCIE2 7
-# define TXCIE2 6
-# define UDRIE2 5
-# define RXEN2  4
-# define TXEN2  3
-# define UCSZ22 2
-# define RXB82  1
-# define TXB82  0
+.define UCSR2B 0XD1
+.define RXCIE2 7
+.define TXCIE2 6
+.define UDRIE2 5
+.define RXEN2  4
+.define TXEN2  3
+.define UCSZ22 2
+.define RXB82  1
+.define TXB82  0
 
-# define UCSR2C _SFR_MEM8(0xD2)
-# define UMSEL21 7
-# define UMSEL20 6
-# define UPM21  5
-# define UPM20  4
-# define USBS2  3
-# define UCSZ21 2
-# define UCSZ20 1
-# define UCPOL2 0
+.define UCSR2C 0xD2
+.define UMSEL21 7
+.define UMSEL20 6
+.define UPM21  5
+.define UPM20  4
+.define USBS2  3
+.define UCSZ21 2
+.define UCSZ20 1
+.define UCPOL2 0
 
-/* Reserved [0xD3] */
+; Reserved [0xD3]
 
-/* Combine UBRR2L and UBRR2H */
-# define UBRR2  _SFR_MEM16(0xD4)
+; Combine UBRR2L and UBRR2H
+.define UBRR2  0xD4
 
-# define UBRR2L _SFR_MEM8(0xD4)
-# define UBRR2H _SFR_MEM8(0xD5)
+.define UBRR2L 0xD4
+.define UBRR2H 0xD5
 
-# define UDR2   _SFR_MEM8(0XD6)
+.define UDR2   0XD6
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Reserved [0xD7..0xFF] */
+; Reserved [0xD7..0xFF]
 
-#if defined(__ATmegaxx0__)
+.if defined(__ATmegaxx0__)
 
-# define PINH   _SFR_MEM8(0x100)
-# define PINH7  7
-# define PINH6  6
-# define PINH5  5
-# define PINH4  4
-# define PINH3  3
-# define PINH2  2
-# define PINH1  1
-# define PINH0  0
+.define PINH   0x100
+.define PINH7  7
+.define PINH6  6
+.define PINH5  5
+.define PINH4  4
+.define PINH3  3
+.define PINH2  2
+.define PINH1  1
+.define PINH0  0
 
-# define DDRH   _SFR_MEM8(0x101)
-# define DDH7   7
-# define DDH6   6
-# define DDH5   5
-# define DDH4   4
-# define DDH3   3
-# define DDH2   2
-# define DDH1   1
-# define DDH0   0
+.define DDRH   0x101
+.define DDH7   7
+.define DDH6   6
+.define DDH5   5
+.define DDH4   4
+.define DDH3   3
+.define DDH2   2
+.define DDH1   1
+.define DDH0   0
 
-# define PORTH  _SFR_MEM8(0x102)
-# define PH7    7
-# define PH6    6
-# define PH5    5
-# define PH4    4
-# define PH3    3
-# define PH2    2
-# define PH1    1
-# define PH0    0
+.define PORTH  0x102
+.define PH7    7
+.define PH6    6
+.define PH5    5
+.define PH4    4
+.define PH3    3
+.define PH2    2
+.define PH1    1
+.define PH0    0
 
-# define PINJ   _SFR_MEM8(0x103)
-# define PINJ7  7
-# define PINJ6  6
-# define PINJ5  5
-# define PINJ4  4
-# define PINJ3  3
-# define PINJ2  2
-# define PINJ1  1
-# define PINJ0  0
+.define PINJ   0x103
+.define PINJ7  7
+.define PINJ6  6
+.define PINJ5  5
+.define PINJ4  4
+.define PINJ3  3
+.define PINJ2  2
+.define PINJ1  1
+.define PINJ0  0
 
-# define DDRJ   _SFR_MEM8(0x104)
-# define DDJ7   7
-# define DDJ6   6
-# define DDJ5   5
-# define DDJ4   4
-# define DDJ3   3
-# define DDJ2   2
-# define DDJ1   1
-# define DDJ0   0
+.define DDRJ   0x104
+.define DDJ7   7
+.define DDJ6   6
+.define DDJ5   5
+.define DDJ4   4
+.define DDJ3   3
+.define DDJ2   2
+.define DDJ1   1
+.define DDJ0   0
 
-# define PORTJ  _SFR_MEM8(0x105)
-# define PJ7 7
-# define PJ6 6
-# define PJ5 5
-# define PJ4 4
-# define PJ3 3
-# define PJ2 2
-# define PJ1 1
-# define PJ0 0
+.define PORTJ  0x105
+.define PJ7 7
+.define PJ6 6
+.define PJ5 5
+.define PJ4 4
+.define PJ3 3
+.define PJ2 2
+.define PJ1 1
+.define PJ0 0
 
-# define PINK   _SFR_MEM8(0x106)
-# define PINK7  7
-# define PINK6  6
-# define PINK5  5
-# define PINK4  4
-# define PINK3  3
-# define PINK2  2
-# define PINK1  1
-# define PINK0  0
+.define PINK   0x106
+.define PINK7  7
+.define PINK6  6
+.define PINK5  5
+.define PINK4  4
+.define PINK3  3
+.define PINK2  2
+.define PINK1  1
+.define PINK0  0
 
-# define DDRK   _SFR_MEM8(0x107)
-# define DDK7   7
-# define DDK6   6
-# define DDK5   5
-# define DDK4   4
-# define DDK3   3
-# define DDK2   2
-# define DDK1   1
-# define DDK0   0
+.define DDRK   0x107
+.define DDK7   7
+.define DDK6   6
+.define DDK5   5
+.define DDK4   4
+.define DDK3   3
+.define DDK2   2
+.define DDK1   1
+.define DDK0   0
 
-# define PORTK  _SFR_MEM8(0x108)
-# define PK7 7
-# define PK6 6
-# define PK5 5
-# define PK4 4
-# define PK3 3
-# define PK2 2
-# define PK1 1
-# define PK0 0
+.define PORTK  0x108
+.define PK7 7
+.define PK6 6
+.define PK5 5
+.define PK4 4
+.define PK3 3
+.define PK2 2
+.define PK1 1
+.define PK0 0
 
-# define PINL   _SFR_MEM8(0x109)
-# define PINL7  7
-# define PINL6  6
-# define PINL5  5
-# define PINL4  4
-# define PINL3  3
-# define PINL2  2
-# define PINL1  1
-# define PINL0  0
+.define PINL   0x109
+.define PINL7  7
+.define PINL6  6
+.define PINL5  5
+.define PINL4  4
+.define PINL3  3
+.define PINL2  2
+.define PINL1  1
+.define PINL0  0
 
-# define DDRL   _SFR_MEM8(0x10A)
-# define DDL7   7
-# define DDL6   6
-# define DDL5   5
-# define DDL4   4
-# define DDL3   3
-# define DDL2   2
-# define DDL1   1
-# define DDL0   0
+.define DDRL   0x10A
+.define DDL7   7
+.define DDL6   6
+.define DDL5   5
+.define DDL4   4
+.define DDL3   3
+.define DDL2   2
+.define DDL1   1
+.define DDL0   0
 
-# define PORTL  _SFR_MEM8(0x10B)
-# define PL7 7
-# define PL6 6
-# define PL5 5
-# define PL4 4
-# define PL3 3
-# define PL2 2
-# define PL1 1
-# define PL0 0
+.define PORTL  0x10B
+.define PL7 7
+.define PL6 6
+.define PL5 5
+.define PL4 4
+.define PL3 3
+.define PL2 2
+.define PL1 1
+.define PL0 0
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Reserved [0x10C..0x11F] */
+; Reserved [0x10C..0x11F]
 
-.DEFINE TCCR5A  _SFR_MEM8(0x120)
+.DEFINE TCCR5A  0x120
 .DEFINE COM5A1  7
 .DEFINE COM5A0  6
 .DEFINE COM5B1  5
@@ -1208,7 +1206,7 @@
 .DEFINE WGM51   1
 .DEFINE WGM50   0
 
-.DEFINE TCCR5B  _SFR_MEM8(0x121)
+.DEFINE TCCR5B  0x121
 .DEFINE ICNC5   7
 .DEFINE ICES5   6
 .DEFINE WGM53   4
@@ -1217,464 +1215,402 @@
 .DEFINE CS51    1
 .DEFINE CS50    0
 
-.DEFINE TCCR5C  _SFR_MEM8(0x122)
+.DEFINE TCCR5C  0x122
 .DEFINE FOC5A   7
 .DEFINE FOC5B   6
 .DEFINE FOC5C   5
 
-/* Reserved [0x123] */
+; Reserved [0x123]
 
-/* Combine TCNT5L and TCNT5H */
-.DEFINE TCNT5   _SFR_MEM16(0x124)
+; Combine TCNT5L and TCNT5H
+.DEFINE TCNT5   0x124
 
-.DEFINE TCNT5L  _SFR_MEM8(0x124)
-.DEFINE TCNT5H  _SFR_MEM8(0x125)
+.DEFINE TCNT5L  0x124
+.DEFINE TCNT5H  0x125
 
-/* Combine ICR5L and ICR5H */
-.DEFINE ICR5    _SFR_MEM16(0x126)
+; Combine ICR5L and ICR5H
+.DEFINE ICR5    0x126
 
-.DEFINE ICR5L   _SFR_MEM8(0x126)
-.DEFINE ICR5H   _SFR_MEM8(0x127)
+.DEFINE ICR5L   0x126
+.DEFINE ICR5H   0x127
 
-/* Combine OCR5AL and OCR5AH */
-.DEFINE OCR5A   _SFR_MEM16(0x128)
+; Combine OCR5AL and OCR5AH
+.DEFINE OCR5A   0x128
 
-.DEFINE OCR5AL  _SFR_MEM8(0x128)
-.DEFINE OCR5AH  _SFR_MEM8(0x129)
+.DEFINE OCR5AL  0x128
+.DEFINE OCR5AH  0x129
 
-/* Combine OCR5BL and OCR5BH */
-.DEFINE OCR5B   _SFR_MEM16(0x12A)
+; Combine OCR5BL and OCR5BH
+.DEFINE OCR5B   0x12A
 
-.DEFINE OCR5BL  _SFR_MEM8(0x12A)
-.DEFINE OCR5BH  _SFR_MEM8(0x12B)
+.DEFINE OCR5BL  0x12A
+.DEFINE OCR5BH  0x12B
 
-/* Combine OCR5CL and OCR5CH */
-.DEFINE OCR5C   _SFR_MEM16(0x12C)
+; Combine OCR5CL and OCR5CH
+.DEFINE OCR5C   0x12C
 
-.DEFINE OCR5CL  _SFR_MEM8(0x12C)
-.DEFINE OCR5CH  _SFR_MEM8(0x12D)
+.DEFINE OCR5CL  0x12C
+.DEFINE OCR5CH  0x12D
 
-/* Reserved [0x12E..0x12F] */
+; Reserved [0x12E..0x12F]
 
-#if defined(__ATmegaxx0__)
+.if defined(__ATmegaxx0__)
 
-# define UCSR3A _SFR_MEM8(0x130)
-# define RXC3   7
-# define TXC3   6
-# define UDRE3  5
-# define FE3    4
-# define DOR3   3
-# define UPE3   2
-# define U2X3   1
-# define MPCM3  0
+.define UCSR3A 0x130
+.define RXC3   7
+.define TXC3   6
+.define UDRE3  5
+.define FE3    4
+.define DOR3   3
+.define UPE3   2
+.define U2X3   1
+.define MPCM3  0
 
-# define UCSR3B _SFR_MEM8(0X131)
-# define RXCIE3 7
-# define TXCIE3 6
-# define UDRIE3 5
-# define RXEN3  4
-# define TXEN3  3
-# define UCSZ32 2
-# define RXB83  1
-# define TXB83  0
+.define UCSR3B 0X131
+.define RXCIE3 7
+.define TXCIE3 6
+.define UDRIE3 5
+.define RXEN3  4
+.define TXEN3  3
+.define UCSZ32 2
+.define RXB83  1
+.define TXB83  0
 
-# define UCSR3C _SFR_MEM8(0x132)
-# define UMSEL31 7
-# define UMSEL30 6
-# define UPM31  5
-# define UPM30  4
-# define USBS3  3
-# define UCSZ31 2
-# define UCSZ30 1
-# define UCPOL3 0
+.define UCSR3C 0x132
+.define UMSEL31 7
+.define UMSEL30 6
+.define UPM31  5
+.define UPM30  4
+.define USBS3  3
+.define UCSZ31 2
+.define UCSZ30 1
+.define UCPOL3 0
 
-/* Reserved [0x133] */
+; Reserved [0x133]
 
-/* Combine UBRR3L and UBRR3H */
-# define UBRR3  _SFR_MEM16(0x134)
+; Combine UBRR3L and UBRR3H
+.define UBRR3  0x134
 
-# define UBRR3L _SFR_MEM8(0x134)
-# define UBRR3H _SFR_MEM8(0x135)
+.define UBRR3L 0x134
+.define UBRR3H 0x135
 
-# define UDR3   _SFR_MEM8(0X136)
+.define UDR3   0X136
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Reserved [0x137..1FF] */
+; Reserved [0x137..1FF]
 
-/* Interrupt vectors */
-/* Vector 0 is the reset vector */
-/* External Interrupt Request 0 */
+; Interrupt vectors
+; Vector 0 is the reset vector
+; External Interrupt Request 0
 .DEFINE INT0_vect_num		1
-.DEFINE INT0_vect			_VECTOR(1)
-.DEFINE SIG_INTERRUPT0			_VECTOR(1)
+.DEFINE INT0_vect			1
+.DEFINE SIG_INTERRUPT0			1
 
-/* External Interrupt Request 1 */
+; External Interrupt Request 1
 .DEFINE INT1_vect_num		2
-.DEFINE INT1_vect			_VECTOR(2)
-.DEFINE SIG_INTERRUPT1			_VECTOR(2)
+.DEFINE INT1_vect			2
+.DEFINE SIG_INTERRUPT1			2
 
-/* External Interrupt Request 2 */
+; External Interrupt Request 2
 .DEFINE INT2_vect_num		3
-.DEFINE INT2_vect			_VECTOR(3)
-.DEFINE SIG_INTERRUPT2			_VECTOR(3)
+.DEFINE INT2_vect			3
+.DEFINE SIG_INTERRUPT2			3
 
-/* External Interrupt Request 3 */
+; External Interrupt Request 3
 .DEFINE INT3_vect_num		4
-.DEFINE INT3_vect			_VECTOR(4)
-.DEFINE SIG_INTERRUPT3			_VECTOR(4)
+.DEFINE INT3_vect			4
+.DEFINE SIG_INTERRUPT3			4
 
-/* External Interrupt Request 4 */
+; External Interrupt Request 4
 .DEFINE INT4_vect_num		5
-.DEFINE INT4_vect			_VECTOR(5)
-.DEFINE SIG_INTERRUPT4			_VECTOR(5)
+.DEFINE INT4_vect			5
+.DEFINE SIG_INTERRUPT4			5
 
-/* External Interrupt Request 5 */
+; External Interrupt Request 5
 .DEFINE INT5_vect_num		6
-.DEFINE INT5_vect			_VECTOR(6)
-.DEFINE SIG_INTERRUPT5			_VECTOR(6)
+.DEFINE INT5_vect			6
+.DEFINE SIG_INTERRUPT5			6
 
-/* External Interrupt Request 6 */
+; External Interrupt Request 6
 .DEFINE INT6_vect_num		7
-.DEFINE INT6_vect			_VECTOR(7)
-.DEFINE SIG_INTERRUPT6			_VECTOR(7)
+.DEFINE INT6_vect			7
+.DEFINE SIG_INTERRUPT6			7
 
-/* External Interrupt Request 7 */
+; External Interrupt Request 7
 .DEFINE INT7_vect_num		8
-.DEFINE INT7_vect			_VECTOR(8)
-.DEFINE SIG_INTERRUPT7			_VECTOR(8)
+.DEFINE INT7_vect			8
+.DEFINE SIG_INTERRUPT7			8
 
-/* Pin Change Interrupt Request 0 */
+; Pin Change Interrupt Request 0
 .DEFINE PCINT0_vect_num		9
-.DEFINE PCINT0_vect			_VECTOR(9)
-.DEFINE SIG_PIN_CHANGE0			_VECTOR(9)
+.DEFINE PCINT0_vect			9
+.DEFINE SIG_PIN_CHANGE0			9
 
-/* Pin Change Interrupt Request 1 */
+; Pin Change Interrupt Request 1
 .DEFINE PCINT1_vect_num		10
-.DEFINE PCINT1_vect			_VECTOR(10)
-.DEFINE SIG_PIN_CHANGE1			_VECTOR(10)
+.DEFINE PCINT1_vect			10
+.DEFINE SIG_PIN_CHANGE1			10
 
-#if defined(__ATmegaxx0__)
-/* Pin Change Interrupt Request 2 */
+.if defined(__ATmegaxx0__)
+; Pin Change Interrupt Request 2
 .DEFINE PCINT2_vect_num		11
-.DEFINE PCINT2_vect			_VECTOR(11)
-.DEFINE SIG_PIN_CHANGE2			_VECTOR(11)
+.DEFINE PCINT2_vect			11
+.DEFINE SIG_PIN_CHANGE2			11
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Watchdog Time-out Interrupt */
+; Watchdog Time-out Interrupt
 .DEFINE WDT_vect_num		12
-.DEFINE WDT_vect			_VECTOR(12)
-.DEFINE SIG_WATCHDOG_TIMEOUT		_VECTOR(12)
+.DEFINE WDT_vect			12
+.DEFINE SIG_WATCHDOG_TIMEOUT		12
 
-/* Timer/Counter2 Compare Match A */
+; Timer/Counter2 Compare Match A
 .DEFINE TIMER2_COMPA_vect_num	13
-.DEFINE TIMER2_COMPA_vect		_VECTOR(13)
-.DEFINE SIG_OUTPUT_COMPARE2A		_VECTOR(13)
+.DEFINE TIMER2_COMPA_vect		13
+.DEFINE SIG_OUTPUT_COMPARE2A		13
 
-/* Timer/Counter2 Compare Match B */
+; Timer/Counter2 Compare Match B
 .DEFINE TIMER2_COMPB_vect_num	14
-.DEFINE TIMER2_COMPB_vect		_VECTOR(14)
-.DEFINE SIG_OUTPUT_COMPARE2B		_VECTOR(14)
+.DEFINE TIMER2_COMPB_vect		14
+.DEFINE SIG_OUTPUT_COMPARE2B		14
 
-/* Timer/Counter2 Overflow */
+; Timer/Counter2 Overflow
 .DEFINE TIMER2_OVF_vect_num		15
-.DEFINE TIMER2_OVF_vect			_VECTOR(15)
-.DEFINE SIG_OVERFLOW2			_VECTOR(15)
+.DEFINE TIMER2_OVF_vect			15
+.DEFINE SIG_OVERFLOW2			15
 
-/* Timer/Counter1 Capture Event */
+; Timer/Counter1 Capture Event
 .DEFINE TIMER1_CAPT_vect_num	16
-.DEFINE TIMER1_CAPT_vect		_VECTOR(16)
-.DEFINE SIG_INPUT_CAPTURE1		_VECTOR(16)
+.DEFINE TIMER1_CAPT_vect		16
+.DEFINE SIG_INPUT_CAPTURE1		16
 
-/* Timer/Counter1 Compare Match A */
+; Timer/Counter1 Compare Match A
 .DEFINE TIMER1_COMPA_vect_num	17
-.DEFINE TIMER1_COMPA_vect		_VECTOR(17)
-.DEFINE SIG_OUTPUT_COMPARE1A		_VECTOR(17)
+.DEFINE TIMER1_COMPA_vect		17
+.DEFINE SIG_OUTPUT_COMPARE1A		17
 
-/* Timer/Counter1 Compare Match B */
+; Timer/Counter1 Compare Match B
 .DEFINE TIMER1_COMPB_vect_num	18
-.DEFINE TIMER1_COMPB_vect		_VECTOR(18)
-.DEFINE SIG_OUTPUT_COMPARE1B		_VECTOR(18)
+.DEFINE TIMER1_COMPB_vect		18
+.DEFINE SIG_OUTPUT_COMPARE1B		18
 
-/* Timer/Counter1 Compare Match C */
+; Timer/Counter1 Compare Match C
 .DEFINE TIMER1_COMPC_vect_num	19
-.DEFINE TIMER1_COMPC_vect		_VECTOR(19)
-.DEFINE SIG_OUTPUT_COMPARE1C		_VECTOR(19)
+.DEFINE TIMER1_COMPC_vect		19
+.DEFINE SIG_OUTPUT_COMPARE1C		19
 
-/* Timer/Counter1 Overflow */
+; Timer/Counter1 Overflow
 .DEFINE TIMER1_OVF_vect_num		20
-.DEFINE TIMER1_OVF_vect			_VECTOR(20)
-.DEFINE SIG_OVERFLOW1			_VECTOR(20)
+.DEFINE TIMER1_OVF_vect			20
+.DEFINE SIG_OVERFLOW1			20
 
-/* Timer/Counter0 Compare Match A */
+; Timer/Counter0 Compare Match A
 .DEFINE TIMER0_COMPA_vect_num	21
-.DEFINE TIMER0_COMPA_vect		_VECTOR(21)
-.DEFINE SIG_OUTPUT_COMPARE0A		_VECTOR(21)
+.DEFINE TIMER0_COMPA_vect		21
+.DEFINE SIG_OUTPUT_COMPARE0A		21
 
-/* Timer/Counter0 Compare Match B */
+; Timer/Counter0 Compare Match B
 .DEFINE TIMER0_COMPB_vect_num	22
-.DEFINE TIMER0_COMPB_vect		_VECTOR(22)
-.DEFINE SIG_OUTPUT_COMPARE0B		_VECTOR(22)
+.DEFINE TIMER0_COMPB_vect		22
+.DEFINE SIG_OUTPUT_COMPARE0B		22
 
-/* Timer/Counter0 Overflow */
+; Timer/Counter0 Overflow
 .DEFINE TIMER0_OVF_vect_num		23
-.DEFINE TIMER0_OVF_vect			_VECTOR(23)
-.DEFINE SIG_OVERFLOW0			_VECTOR(23)
+.DEFINE TIMER0_OVF_vect			23
+.DEFINE SIG_OVERFLOW0			23
 
-/* SPI Serial Transfer Complete */
+; SPI Serial Transfer Complete
 .DEFINE SPI_STC_vect_num		24
-.DEFINE SPI_STC_vect			_VECTOR(24)
-.DEFINE SIG_SPI				_VECTOR(24)
+.DEFINE SPI_STC_vect			24
+.DEFINE SIG_SPI				24
 
-/* USART0, Rx Complete */
+; USART0, Rx Complete
 .DEFINE USART0_RX_vect_num		25
-.DEFINE USART0_RX_vect			_VECTOR(25)
-.DEFINE SIG_USART0_RECV			_VECTOR(25)
+.DEFINE USART0_RX_vect			25
+.DEFINE SIG_USART0_RECV			25
 
-/* USART0 Data register Empty */
+; USART0 Data register Empty
 .DEFINE USART0_UDRE_vect_num	26
-.DEFINE USART0_UDRE_vect		_VECTOR(26)
-.DEFINE SIG_USART0_DATA			_VECTOR(26)
+.DEFINE USART0_UDRE_vect		26
+.DEFINE SIG_USART0_DATA			26
 
-/* USART0, Tx Complete */
+; USART0, Tx Complete
 .DEFINE USART0_TX_vect_num		27
-.DEFINE USART0_TX_vect			_VECTOR(27)
-.DEFINE SIG_USART0_TRANS		_VECTOR(27)
+.DEFINE USART0_TX_vect			27
+.DEFINE SIG_USART0_TRANS		27
 
-/* Analog Comparator */
+; Analog Comparator
 .DEFINE ANALOG_COMP_vect_num	28
-.DEFINE ANALOG_COMP_vect		_VECTOR(28)
-.DEFINE SIG_COMPARATOR			_VECTOR(28)
+.DEFINE ANALOG_COMP_vect		28
+.DEFINE SIG_COMPARATOR			28
 
-/* ADC Conversion Complete */
+; ADC Conversion Complete
 .DEFINE ADC_vect_num		29
-.DEFINE ADC_vect			_VECTOR(29)
-.DEFINE SIG_ADC				_VECTOR(29)
+.DEFINE ADC_vect			29
+.DEFINE SIG_ADC				29
 
-/* EEPROM Ready */
+; EEPROM Ready
 .DEFINE EE_READY_vect_num		30
-.DEFINE EE_READY_vect			_VECTOR(30)
-.DEFINE SIG_EEPROM_READY		_VECTOR(30)
+.DEFINE EE_READY_vect			30
+.DEFINE SIG_EEPROM_READY		30
 
-/* Timer/Counter3 Capture Event */
+; Timer/Counter3 Capture Event
 .DEFINE TIMER3_CAPT_vect_num	31
-.DEFINE TIMER3_CAPT_vect		_VECTOR(31)
-.DEFINE SIG_INPUT_CAPTURE3		_VECTOR(31)
+.DEFINE TIMER3_CAPT_vect		31
+.DEFINE SIG_INPUT_CAPTURE3		31
 
-/* Timer/Counter3 Compare Match A */
+; Timer/Counter3 Compare Match A
 .DEFINE TIMER3_COMPA_vect_num	32
-.DEFINE TIMER3_COMPA_vect		_VECTOR(32)
-.DEFINE SIG_OUTPUT_COMPARE3A		_VECTOR(32)
+.DEFINE TIMER3_COMPA_vect		32
+.DEFINE SIG_OUTPUT_COMPARE3A		32
 
-/* Timer/Counter3 Compare Match B */
+; Timer/Counter3 Compare Match B
 .DEFINE TIMER3_COMPB_vect_num	33
-.DEFINE TIMER3_COMPB_vect		_VECTOR(33)
-.DEFINE SIG_OUTPUT_COMPARE3B		_VECTOR(33)
+.DEFINE TIMER3_COMPB_vect		33
+.DEFINE SIG_OUTPUT_COMPARE3B		33
 
-/* Timer/Counter3 Compare Match C */
+; Timer/Counter3 Compare Match C
 .DEFINE TIMER3_COMPC_vect_num	34
-.DEFINE TIMER3_COMPC_vect		_VECTOR(34)
-.DEFINE SIG_OUTPUT_COMPARE3C		_VECTOR(34)
+.DEFINE TIMER3_COMPC_vect		34
+.DEFINE SIG_OUTPUT_COMPARE3C		34
 
-/* Timer/Counter3 Overflow */
+; Timer/Counter3 Overflow
 .DEFINE TIMER3_OVF_vect_num		35
-.DEFINE TIMER3_OVF_vect			_VECTOR(35)
-.DEFINE SIG_OVERFLOW3			_VECTOR(35)
+.DEFINE TIMER3_OVF_vect			35
+.DEFINE SIG_OVERFLOW3			35
 
-/* USART1, Rx Complete */
+; USART1, Rx Complete
 .DEFINE USART1_RX_vect_num		36
-.DEFINE USART1_RX_vect			_VECTOR(36)
-.DEFINE SIG_USART1_RECV			_VECTOR(36)
+.DEFINE USART1_RX_vect			36
+.DEFINE SIG_USART1_RECV			36
 
-/* USART1 Data register Empty */
+; USART1 Data register Empty
 .DEFINE USART1_UDRE_vect_num	37
-.DEFINE USART1_UDRE_vect		_VECTOR(37)
-.DEFINE SIG_USART1_DATA			_VECTOR(37)
+.DEFINE USART1_UDRE_vect		37
+.DEFINE SIG_USART1_DATA			37
 
-/* USART1, Tx Complete */
+; USART1, Tx Complete
 .DEFINE USART1_TX_vect_num		38
-.DEFINE USART1_TX_vect			_VECTOR(38)
-.DEFINE SIG_USART1_TRANS		_VECTOR(38)
+.DEFINE USART1_TX_vect			38
+.DEFINE SIG_USART1_TRANS		38
 
-/* 2-wire Serial Interface */
+; 2-wire Serial Interface
 .DEFINE TWI_vect_num		39
-.DEFINE TWI_vect			_VECTOR(39)
-.DEFINE SIG_2WIRE_SERIAL		_VECTOR(39)
+.DEFINE TWI_vect			39
+.DEFINE SIG_2WIRE_SERIAL		39
 
-/* Store Program Memory Read */
+; Store Program Memory Read
 .DEFINE SPM_READY_vect_num		40
-.DEFINE SPM_READY_vect			_VECTOR(40)
-.DEFINE SIG_SPM_READY			_VECTOR(40)
+.DEFINE SPM_READY_vect			40
+.DEFINE SIG_SPM_READY			40
 
-#if defined(__ATmegaxx0__)
-/* Timer/Counter4 Capture Event */
+.if defined(__ATmegaxx0__)
+; Timer/Counter4 Capture Event
 .DEFINE TIMER4_CAPT_vect_num	41
-.DEFINE TIMER4_CAPT_vect		_VECTOR(41)
-.DEFINE SIG_INPUT_CAPTURE4		_VECTOR(41)
+.DEFINE TIMER4_CAPT_vect		41
+.DEFINE SIG_INPUT_CAPTURE4		41
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Timer/Counter4 Compare Match A */
+; Timer/Counter4 Compare Match A
 .DEFINE TIMER4_COMPA_vect_num	42
-.DEFINE TIMER4_COMPA_vect		_VECTOR(42)
-.DEFINE SIG_OUTPUT_COMPARE4A		_VECTOR(42)
+.DEFINE TIMER4_COMPA_vect		42
+.DEFINE SIG_OUTPUT_COMPARE4A		42
 
-/* Timer/Counter4 Compare Match B */
+; Timer/Counter4 Compare Match B
 .DEFINE TIMER4_COMPB_vect_num	43
-.DEFINE TIMER4_COMPB_vect		_VECTOR(43)
-.DEFINE SIG_OUTPUT_COMPARE4B		_VECTOR(43)
+.DEFINE TIMER4_COMPB_vect		43
+.DEFINE SIG_OUTPUT_COMPARE4B		43
 
-/* Timer/Counter4 Compare Match C */
+; Timer/Counter4 Compare Match C
 .DEFINE TIMER4_COMPC_vect_num	44
-.DEFINE TIMER4_COMPC_vect		_VECTOR(44)
-.DEFINE SIG_OUTPUT_COMPARE4C		_VECTOR(44)
+.DEFINE TIMER4_COMPC_vect		44
+.DEFINE SIG_OUTPUT_COMPARE4C		44
 
-/* Timer/Counter4 Overflow */
+; Timer/Counter4 Overflow
 .DEFINE TIMER4_OVF_vect_num		45
-.DEFINE TIMER4_OVF_vect			_VECTOR(45)
-.DEFINE SIG_OVERFLOW4			_VECTOR(45)
+.DEFINE TIMER4_OVF_vect			45
+.DEFINE SIG_OVERFLOW4			45
 
-#if defined(__ATmegaxx0__)
-/* Timer/Counter5 Capture Event */
+.if defined(__ATmegaxx0__)
+; Timer/Counter5 Capture Event
 .DEFINE TIMER5_CAPT_vect_num	46
-.DEFINE TIMER5_CAPT_vect		_VECTOR(46)
-.DEFINE SIG_INPUT_CAPTURE5		_VECTOR(46)
+.DEFINE TIMER5_CAPT_vect		46
+.DEFINE SIG_INPUT_CAPTURE5		46
 
-#endif /* __ATmegaxx0__ */
+.endif ; __ATmegaxx0__
 
-/* Timer/Counter5 Compare Match A */
+; Timer/Counter5 Compare Match A
 .DEFINE TIMER5_COMPA_vect_num	47
-.DEFINE TIMER5_COMPA_vect		_VECTOR(47)
-.DEFINE SIG_OUTPUT_COMPARE5A		_VECTOR(47)
+.DEFINE TIMER5_COMPA_vect		47
+.DEFINE SIG_OUTPUT_COMPARE5A		47
 
-/* Timer/Counter5 Compare Match B */
+; Timer/Counter5 Compare Match B
 .DEFINE TIMER5_COMPB_vect_num	48
-.DEFINE TIMER5_COMPB_vect		_VECTOR(48)
-.DEFINE SIG_OUTPUT_COMPARE5B		_VECTOR(48)
+.DEFINE TIMER5_COMPB_vect		48
+.DEFINE SIG_OUTPUT_COMPARE5B		48
 
-/* Timer/Counter5 Compare Match C */
+; Timer/Counter5 Compare Match C
 .DEFINE TIMER5_COMPC_vect_num	49
-.DEFINE TIMER5_COMPC_vect		_VECTOR(49)
-.DEFINE SIG_OUTPUT_COMPARE5C		_VECTOR(49)
+.DEFINE TIMER5_COMPC_vect		49
+.DEFINE SIG_OUTPUT_COMPARE5C		49
 
-/* Timer/Counter5 Overflow */
+; Timer/Counter5 Overflow
 .DEFINE TIMER5_OVF_vect_num		50
-.DEFINE TIMER5_OVF_vect			_VECTOR(50)
-.DEFINE SIG_OVERFLOW5			_VECTOR(50)
+.DEFINE TIMER5_OVF_vect			50
+.DEFINE SIG_OVERFLOW5			50
 
-#if defined(__ATmegaxx1__)
+.if defined(__ATmegaxx1__)
 
-# define _VECTORS_SIZE 204
+.define _VECTORS_SIZE 204
 
-#else
+.else
 
-/* USART2, Rx Complete */
+; USART2, Rx Complete
 .DEFINE USART2_RX_vect_num		51
-.DEFINE USART2_RX_vect			_VECTOR(51)
-.DEFINE SIG_USART2_RECV			_VECTOR(51)
+.DEFINE USART2_RX_vect			51
+.DEFINE SIG_USART2_RECV			51
 
-/* USART2 Data register Empty */
+; USART2 Data register Empty
 .DEFINE USART2_UDRE_vect_num		52
-.DEFINE USART2_UDRE_vect		_VECTOR(52)
-.DEFINE SIG_USART2_DATA			_VECTOR(52)
+.DEFINE USART2_UDRE_vect		52
+.DEFINE SIG_USART2_DATA			52
 
-/* USART2, Tx Complete */
+; USART2, Tx Complete
 .DEFINE USART2_TX_vect_num		53
-.DEFINE USART2_TX_vect			_VECTOR(53)
-.DEFINE SIG_USART2_TRANS		_VECTOR(53)
+.DEFINE USART2_TX_vect			53
+.DEFINE SIG_USART2_TRANS		53
 
-/* USART3, Rx Complete */
+; USART3, Rx Complete
 .DEFINE USART3_RX_vect_num		54
-.DEFINE USART3_RX_vect			_VECTOR(54)
-.DEFINE SIG_USART3_RECV			_VECTOR(54)
+.DEFINE USART3_RX_vect			54
+.DEFINE SIG_USART3_RECV			54
 
-/* USART3 Data register Empty */
+; USART3 Data register Empty
 .DEFINE USART3_UDRE_vect_num		55
-.DEFINE USART3_UDRE_vect		_VECTOR(55)
-.DEFINE SIG_USART3_DATA			_VECTOR(55)
+.DEFINE USART3_UDRE_vect		55
+.DEFINE SIG_USART3_DATA			55
 
-/* USART3, Tx Complete */
+; USART3, Tx Complete
 .DEFINE USART3_TX_vect_num		56
-.DEFINE USART3_TX_vect			_VECTOR(56)
-.DEFINE SIG_USART3_TRANS		_VECTOR(56)
+.DEFINE USART3_TX_vect			56
+.DEFINE SIG_USART3_TRANS		56
 
-# define _VECTORS_SIZE 228
+.define _VECTORS_SIZE 228
 
-#endif /* __ATmegaxx1__ */
+.endif ; __ATmegaxx1__
 
-#if defined(__ATmegaxx0__)
-# undef __ATmegaxx0__
-#endif
+.if defined(__ATmegaxx0__)
+.undef __ATmegaxx0__
+.endif
 
-#if defined(__ATmegaxx1__)
-# undef __ATmegaxx1__
-#endif
-
-
-/* Deprecated items */
-#if !defined(__AVR_LIBC_DEPRECATED_ENABLE__)
-
-#pragma GCC system_header
-
-#pragma GCC poison SIG_INTERRUPT0
-#pragma GCC poison SIG_INTERRUPT1
-#pragma GCC poison SIG_INTERRUPT2
-#pragma GCC poison SIG_INTERRUPT3
-#pragma GCC poison SIG_INTERRUPT4
-#pragma GCC poison SIG_INTERRUPT5
-#pragma GCC poison SIG_INTERRUPT6
-#pragma GCC poison SIG_INTERRUPT7
-#pragma GCC poison SIG_PIN_CHANGE0
-#pragma GCC poison SIG_PIN_CHANGE1
-#pragma GCC poison SIG_PIN_CHANGE2
-#pragma GCC poison SIG_WATCHDOG_TIMEOUT
-#pragma GCC poison SIG_OUTPUT_COMPARE2A
-#pragma GCC poison SIG_OUTPUT_COMPARE2B
-#pragma GCC poison SIG_OVERFLOW2
-#pragma GCC poison SIG_INPUT_CAPTURE1
-#pragma GCC poison SIG_OUTPUT_COMPARE1A
-#pragma GCC poison SIG_OUTPUT_COMPARE1B
-#pragma GCC poison SIG_OUTPUT_COMPARE1C
-#pragma GCC poison SIG_OVERFLOW1
-#pragma GCC poison SIG_OUTPUT_COMPARE0A
-#pragma GCC poison SIG_OUTPUT_COMPARE0B
-#pragma GCC poison SIG_OVERFLOW0
-#pragma GCC poison SIG_SPI
-#pragma GCC poison SIG_USART0_RECV
-#pragma GCC poison SIG_USART0_DATA
-#pragma GCC poison SIG_USART0_TRANS
-#pragma GCC poison SIG_COMPARATOR
-#pragma GCC poison SIG_ADC
-#pragma GCC poison SIG_EEPROM_READY
-#pragma GCC poison SIG_INPUT_CAPTURE3
-#pragma GCC poison SIG_OUTPUT_COMPARE3A
-#pragma GCC poison SIG_OUTPUT_COMPARE3B
-#pragma GCC poison SIG_OUTPUT_COMPARE3C
-#pragma GCC poison SIG_OVERFLOW3
-#pragma GCC poison SIG_USART1_RECV
-#pragma GCC poison SIG_USART1_DATA
-#pragma GCC poison SIG_USART1_TRANS
-#pragma GCC poison SIG_2WIRE_SERIAL
-#pragma GCC poison SIG_SPM_READY
-#pragma GCC poison SIG_INPUT_CAPTURE4
-#pragma GCC poison SIG_OUTPUT_COMPARE4A
-#pragma GCC poison SIG_OUTPUT_COMPARE4B
-#pragma GCC poison SIG_OUTPUT_COMPARE4C
-#pragma GCC poison SIG_OVERFLOW4
-#pragma GCC poison SIG_INPUT_CAPTURE5
-#pragma GCC poison SIG_OUTPUT_COMPARE5A
-#pragma GCC poison SIG_OUTPUT_COMPARE5B
-#pragma GCC poison SIG_OUTPUT_COMPARE5C
-#pragma GCC poison SIG_OVERFLOW5
-#pragma GCC poison SIG_USART2_RECV
-#pragma GCC poison SIG_USART2_DATA
-#pragma GCC poison SIG_USART2_TRANS
-#pragma GCC poison SIG_USART3_RECV
-#pragma GCC poison SIG_USART3_DATA
-#pragma GCC poison SIG_USART3_TRANS
-
-#endif  /* !defined(__AVR_LIBC_DEPRECATED_ENABLE__) */
+.if defined(__ATmegaxx1__)
+.undef __ATmegaxx1__
+.endif
 
 
-#endif /* _AVR_IOMXX0_1_H_ */
+; Deprecated items
+.if !defined(__AVR_LIBC_DEPRECATED_ENABLE__)
+
+.endif  ; !defined(__AVR_LIBC_DEPRECATED_ENABLE__)
