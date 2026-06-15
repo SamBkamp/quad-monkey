@@ -19,6 +19,8 @@
 ; * along with this program.  If not, see <https:;www.gnu.org/licenses/>.
 ; *
 
+;  adpated by Sam Bonnekamp (2026)
+;  sam@bonnekamp.net
 
 .INCLUDE "env_validate.h"
 
