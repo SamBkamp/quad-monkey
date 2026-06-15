@@ -1,0 +1,14 @@
+.define __ATmegaxx0__
+.INCLUDE "iodef.avra"
+
+.DEFINE X_MIN_PIN PE5
+.DEFINE X_MAX_PIN PL6
+.DEFINE Z_MIN_PIN PB2
+
+;;no hub
+.DEFINE Y_MIN_PIN PJ1
+
+
+.DEFINE BEEPER_PIN PC6          ;maybe?
+
+.DEFINE FAN_1_PIN PH4

@@ -1,0 +1,37 @@
+.DEVICE ATmega2560
+.INCLUDE "pin_diy_def.avra"
+.CSEG
+
+.org 0                          ;reset vec
+        jmp _start
+
+
+
+.org 0x71
+_start:
+        eor r1, r1
+
+;;fan output
+        ldi r16, 0xFF
+        sts DDRH, r16
+
+;;y min estop
+        ldi r16, 0
+        sts DDRJ, r16           ;y min set to input
+
+        ldi r16, 0xFF
+        sts PORTJ, r16          ;pull up
+
+_loop:
+        lds r16, PINJ
+        andi r16, (1 << Y_MIN_PIN)
+        breq fan_off            ;check if input is 0
+
+        ldi r16, (1 << FAN_1_PIN) ;turn on fan
+        sts PORTH, r16
+
+        rjmp _loop
+fan_off:
+        ldi r16, 0
+        sts PORTH, r16
+        rjmp _loop
