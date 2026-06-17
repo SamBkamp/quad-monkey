@@ -12,3 +12,40 @@
 .DEFINE BEEPER_PIN PC6          ;maybe?
 
 .DEFINE FAN_1_PIN PH4
+
+
+;
+; Steppers
+;
+.DEFINE X_ENABLE_PIN                        PD7
+.DEFINE X_STEP_PIN                          PF0
+.DEFINE X_DIR_PIN                           PF1
+
+.DEFINE Y_ENABLE_PIN                        PF2
+.DEFINE Y_STEP_PIN                          PF6
+.DEFINE Y_DIR_PIN                           PF7
+
+.DEFINE Z_ENABLE_PIN                        PK0
+.DEFINE Z_STEP_PIN                          PL3
+.DEFINE Z_DIR_PIN                           PL1
+
+.DEFINE E0_ENABLE_PIN                       PA2
+.DEFINE E0_STEP_PIN                         PA4
+.DEFINE E0_DIR_PIN                          PA6
+
+.DEFINE E1_ENABLE_PIN                       PC7
+.DEFINE E1_STEP_PIN                         PC1
+.DEFINE E1_DIR_PIN                          PC3
+
+
+;STEP Pin DIR Pin ENABLE Pin
+;X Axis
+;PF0 (Ar54)PF1 (Ar55)PD7 (Ar38)
+;
+;Y AxisPF6 (Ar60)PF7 (Ar61)PF2 (Ar56)
+;
+;Z AxisPL3 (Ar46)PL1 (Ar47)PK0 (Ar62)
+;
+;E0 (Extruder 1)PA4 (Ar26)PA6 (Ar28)PA2 (Ar24)
+;
+;E1 (Extruder 2 / Z2)PC1 (Ar36)PC3 (Ar34)PC7 (Ar30)

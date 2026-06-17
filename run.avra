@@ -11,9 +11,12 @@
 _start:
         eor r1, r1
 
-;;fan output
+;;set y mot output
         ldi r16, 0xFF
-        sts DDRH, r16
+        out DDRF, r16
+
+        ldi r16,0
+        out PORTF, r16
 
 ;;y min estop
         ldi r16, 0
@@ -25,13 +28,35 @@ _start:
 _loop:
         lds r16, PINJ
         andi r16, (1 << Y_MIN_PIN)
-        breq fan_off            ;check if input is 0
+        brne motor_off
 
-        ldi r16, (1 << FAN_1_PIN) ;turn on fan
-        sts PORTH, r16
+;;turn motor
+        ldi r16, (1 << Y_STEP_PIN)
+        out PORTF, r16
+        call dumb_delay
 
-        rjmp _loop
-fan_off:
         ldi r16, 0
-        sts PORTH, r16
+        out PORTF, r16
+        call dumb_delay
+
         rjmp _loop
+
+motor_off:
+        ldi r16, 0
+        out PORTF, r16
+        rjmp _loop
+
+
+
+dumb_delay:
+        ldi r16, 0xFF
+_dumb_delay_loop:
+        ori r16, 0
+        breq _exit_dumb_loop
+        dec r16
+        nop
+        nop
+        nop
+        rjmp _dumb_delay_loop
+_exit_dumb_loop:
+        ret
